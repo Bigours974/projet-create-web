@@ -82,7 +82,7 @@ h2 {
   gap: 2rem;
 }
 .header .logo {
-  width: 6rem;
+  width: 7.5rem;
 }
 
 #menu, .burger {
@@ -399,31 +399,34 @@ address {
     justify-content: space-between;
   }
   #menu {
-    position: static;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-left: auto;
-    pointer-events: auto;
-    z-index: 1;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
   .burger {
     position: static;
     opacity: 1;
     pointer-events: auto;
     font-size: 1.5rem;
-    margin-left: -4.5rem;
     width: 2.5rem;
     text-align: center;
     cursor: pointer;
   }
   #menu:focus-visible + .burger {
     outline: 3px solid #ff9f1c;
+    outline-offset: 3px;
   }
   .menu {
     display: none;
     flex: 0 0 100%;
     flex-direction: column;
     align-items: stretch;
+    gap: 1rem;
+    padding-top: .5rem;
   }
   #menu:checked ~ .menu {
     display: flex;
@@ -436,6 +439,13 @@ address {
   }
   .two, .about, .contact form {
     grid-template-columns: 1fr;
+  }
+  .cols {
+    flex-direction: column;
+  }
+  .footer .logo,
+  .column {
+    align-self: flex-start;
   }
 }
 
